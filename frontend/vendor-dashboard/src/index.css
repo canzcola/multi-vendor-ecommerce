@@ -1,0 +1,9 @@
+// customer-app/src/constants.js
+
+// المسار الأساسي (يجب أن يتم تعيينه عبر متغيرات البيئة)
+export const BASE_URL = process.env.REACT_APP_API_URL || ''; 
+
+// مسارات نقاط النهاية (Endpoints)
+export const PRODUCTS_URL = '/api/products';
+export const USERS_URL = '/api/users';
+export const ORDERS_URL = '/api/orders';

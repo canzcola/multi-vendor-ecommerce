@@ -1,0 +1,18 @@
+/* src/assets/styles/index.css */
+
+/* استيراد الخطوط (اختياري) */
+/* @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap'); */
+
+main {
+  min-height: 80vh; /* تأكد من أن المحتوى يحتل مساحة كافية */
+}
+
+/* تنسيقات عامة للروابط والأزرار */
+a {
+    color: #007bff;
+}
+
+/* تخصيص ألوان لوحة التحكم (اختياري) */
+/* .navbar-dark {
+    background-color: #343a40 !important;
+} */

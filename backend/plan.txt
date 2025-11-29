@@ -1,0 +1,119 @@
+multi-vendor-ecommerce/
+│
+├── 📁 backend/                          # الخادم الخلفي (Node.js/Express)
+│   ├── .env                             # متغيرات البيئة (MONGO_URI, JWT_SECRET, etc.)
+│   ├── package.json                     # تبعيات الخلفية
+│   ├── server.js                        # نقطة الدخول الرئيسية للخادم
+│   ├── seeder.js                        # سكربت زرع البيانات التجريبية
+│   │
+│   ├── 📁 config/
+│   │   └── db.js                        # إعدادات الاتصال بقاعدة البيانات (MongoDB)
+│   │
+│   ├── 📁 controllers/                  # منطق العمل (Business Logic)
+│   │   ├── adminController.js           # تحكم المدير (إحصائيات، مستخدمين)
+│   │   ├── orderController.js           # تحكم الطلبات (إنشاء، دفع، توصيل)
+│   │   ├── productController.js         # تحكم المنتجات (جلب، إنشاء، تعديل، حذف)
+│   │   ├── uploadController.js          # (اختياري) منطق رفع الملفات
+│   │   ├── userController.js            # تحكم المستخدم (مصادقة، بروفايل)
+│   │   └── vendorController.js          # تحكم البائع (منتجات خاصة، طلبات خاصة)
+│   │
+│   ├── 📁 data/                         # بيانات تجريبية (Dummy Data)
+│   │   ├── products.js
+│   │   └── users.js
+│   │
+│   ├── 📁 middleware/                   # البرمجيات الوسيطة
+│   │   ├── asyncHandler.js              # معالجة الأخطاء غير المتزامنة
+│   │   ├── authMiddleware.js            # حماية المسارات (protect, admin, vendor)
+│   │   └── errorMiddleware.js           # معالجة الأخطاء العامة (404, 500)
+│   │
+│   ├── 📁 models/                       # نماذج قاعدة البيانات (Mongoose Schemas)
+│   │   ├── orderModel.js
+│   │   ├── productModel.js
+│   │   └── userModel.js
+│   │
+│   ├── 📁 routes/                       # مسارات API Endpoints
+│   │   ├── adminRoutes.js
+│   │   ├── orderRoutes.js
+│   │   ├── productRoutes.js
+│   │   ├── uploadRoutes.js
+│   │   ├── userRoutes.js
+│   │   └── vendorRoutes.js
+│   │
+│   └── 📁 utils/                        # أدوات مساعدة
+│       ├── calcPrices.js                # دالة حساب الأسعار (Backend calculation)
+│       ├── generateToken.js             # توليد JWT Cookie
+│       └── paypal.js                    # التحقق من دفع PayPal
+│
+│
+└── 📁 frontend/                         # الواجهة الأمامية (React)
+│
+├── 📁 customer-app/                 # تطبيق العميل (المتجر الرئيسي)
+│   ├── package.json
+│   ├── public/
+│   │   └── index.html
+│   │
+│   └── 📁 src/
+│       ├── App.js                   # المكون الرئيسي وإعداد التوجيه (Routes)
+│       ├── index.js                 # نقطة الدخول (Providers & Router)
+│       ├── constants.js             # ثوابت الروابط (BASE_URL, etc.)
+│       ├── store.js                 # إعداد Redux Store
+│       │
+│       ├── 📁 assets/               # الملفات الثابتة
+│       │   └── 📁 styles/
+│       │       ├── bootstrap.custom.css
+│       │       └── index.css
+│       │
+│       ├── 📁 components/           # المكونات القابلة لإعادة الاستخدام
+│       │   ├── AdminRoute.jsx       # حماية مسارات المدير
+│       │   ├── AdvancedFilter.jsx   # الفلتر الجانبي المتقدم
+│       │   ├── CategoryFilter.jsx   # (اختياري) فلتر الفئات
+│       │   ├── CheckoutSteps.jsx    # خطوات الدفع (Nav)
+│       │   ├── Footer.jsx
+│       │   ├── FormContainer.jsx
+│       │   ├── Header.jsx           # الشريط العلوي (بحث، قائمة، سلة)
+│       │   ├── Loader.jsx           # مؤشر التحميل
+│       │   ├── Message.jsx          # رسائل التنبيه
+│       │   ├── Meta.jsx             # (اختياري) SEO Helmet
+│       │   ├── Paginate.jsx         # ترقيم الصفحات
+│       │   ├── PrivateRoute.jsx     # حماية مسارات المستخدم المسجل
+│       │   ├── Product.jsx          # بطاقة المنتج الفردية
+│       │   ├── ProductCarousel.jsx  # شريط المنتجات المميزة
+│       │   ├── Rating.jsx           # النجوم والتقييم
+│       │   └── SearchBox.jsx        # مربع البحث
+│       │
+│       ├── 📁 screens/              # صفحات التطبيق (Screens)
+│       │   ├── CartScreen.jsx       # سلة التسوق
+│       │   ├── HomeScreen.jsx       # الصفحة الرئيسية (منتجات، فلاتر)
+│       │   ├── LoginScreen.jsx      # تسجيل الدخول
+│       │   ├── OrderScreen.jsx      # تفاصيل الطلب والدفع
+│       │   ├── PaymentScreen.jsx    # اختيار طريقة الدفع
+│       │   ├── PlaceOrderScreen.jsx # مراجعة وتأكيد الطلب
+│       │   ├── ProductScreen.jsx    # تفاصيل المنتج الواحد
+│       │   ├── ProfileScreen.jsx    # الملف الشخصي وطلباتي
+│       │   ├── RegisterScreen.jsx   # تسجيل حساب جديد
+│       │   ├── ShippingScreen.jsx   # عنوان الشحن
+│       │   │
+│       │   └── 📁 admin/            # شاشات لوحة تحكم المدير
+│       │       ├── OrderListScreen.jsx   # قائمة الطلبات
+│       │       ├── ProductEditScreen.jsx # تعديل/إضافة منتج
+│       │       ├── ProductListScreen.jsx # قائمة المنتجات
+│       │       ├── UserEditScreen.jsx    # تعديل المستخدم
+│       │       └── UserListScreen.jsx    # قائمة المستخدمين
+│       │
+│       ├── 📁 slices/               # إدارة الحالة (Redux State & API)
+│       │   ├── apiSlice.js          # الشريحة الأساسية (Base Query)
+│       │   ├── authSlice.js         # حالة المصادقة المحلية
+│       │   ├── cartSlice.js         # حالة سلة التسوق
+│       │   ├── locationSlice.js     # (اختياري) حالة الموقع الجغرافي
+│       │   ├── ordersApiSlice.js    # تعاملات الطلبات API
+│       │   ├── productsApiSlice.js  # تعاملات المنتجات API
+│       │   └── usersApiSlice.js     # تعاملات المستخدمين API
+│       │
+│       └── 📁 utils/                # أدوات مساعدة للفرونت إند
+│           └── cartUtils.js         # دوال حساب الأسعار للسلة
+│
+├── 📁 vendor-dashboard/             # (مجلد منفصل إذا كنت تفصل التطبيقات)
+│   └── ... (هيكل مشابه لـ customer-app ولكن مخصص للبائعين)
+│
+└── 📁 admin-panel/                  # (مجلد منفصل إذا كنت تفصل لوحة المدير)
+└── ... (هيكل مشابه ولكن مخصص للمدير)

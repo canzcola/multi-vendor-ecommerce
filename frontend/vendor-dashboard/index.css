@@ -1,0 +1,37 @@
+/* 1. إعادة ضبط التنسيقات الأساسية للمتصفح (CSS Reset) */
+/* تطبيق الأنماط على جميع العناصر */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* يضمن أن الهوامش والحشو لا تزيد من عرض العنصر */
+}
+
+/* 2. الأنماط الأساسية لهيئة الصفحة (Body) */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #f4f7f9; /* لون خلفية خفيف للتطبيق بأكمله */
+  color: #333; /* لون النص الأساسي */
+}
+
+/* 3. أنماط خاصة بعناصر النص والروابط */
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+a {
+    text-decoration: none;
+    color: inherit; /* تجعل لون الرابط يرث لون العنصر الأب */
+}
+
+/* 4. إعداد الـ Root لتسهيل استخدام المتغيرات (اختياري) */
+:root {
+  --primary-color: #007bff; /* لون أساسي أزرق */
+  --secondary-color: #6c757d; /* لون ثانوي رمادي */
+  --white-color: #ffffff;
+  --spacing-unit: 8px; /* وحدة قياس المسافات */
+}

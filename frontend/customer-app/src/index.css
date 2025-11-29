@@ -1,0 +1,47 @@
+/* ---------------------------------------------------- */
+/* تنسيقات كارت المنتج (Product Card Styling) */
+/* ---------------------------------------------------- */
+
+/* كارت المنتج: ظل ناعم لخلق عمق (مظهر Noon) */
+.product-card-shadow {
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    border: none;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08); /* ظل خفيف */
+}
+
+.product-card-shadow:hover {
+    transform: translateY(-5px); /* رفع طفيف عند التمرير */
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.15); /* ظل أوضح */
+}
+
+/* تنسيق الصورة: عرض مناسب داخل الكارت */
+.product-image-fit {
+    height: 180px; /* ارتفاع ثابت للصور */
+    object-fit: contain; /* ضمان ظهور الصورة بالكامل دون تشوه */
+    padding: 10px;
+}
+
+/* تنسيق عنوان المنتج: جعله أكثر وضوحًا وتقييد حجمه */
+.product-title-link {
+    text-decoration: none;
+}
+
+.product-title-truncate {
+    height: 3em; /* ارتفاع مناسب لسرد سطرين */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2; /* عرض سطرين كحد أقصى */
+    -webkit-box-orient: vertical;
+    color: #333;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+/* تنسيق السعر: جعله بارزًا (مثل Amazon/Noon) */
+.product-price-style {
+    color: #b12704; /* لون أحمر غامق للسعر (مثل Amazon) */
+    font-weight: 700;
+    margin-top: 5px;
+    font-size: 1.5rem;
+}
