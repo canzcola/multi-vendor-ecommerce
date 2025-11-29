@@ -1,0 +1,6 @@
+# ...
+# مجلدات Node
+node_modules
+# ...
+# تجاهل مجلدات الـ cache
+.cache/
